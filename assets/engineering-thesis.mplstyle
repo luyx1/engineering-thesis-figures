@@ -1,0 +1,46 @@
+# v0.3: suggested baseline, not measured source settings.
+# Bare hex values are valid mplstyle syntax; unquoted # starts a comment.
+# Fixed-size export: do not set savefig.bbox to tight globally.
+# Select CJK fonts explicitly using figurekit.py.
+# Color semantics and alternate markers/linestyles are selected per plot.
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+font.family: serif
+font.serif: Times New Roman, Liberation Serif, DejaVu Serif
+mathtext.fontset: stix
+font.size: 9
+axes.labelsize: 9
+axes.titlesize: 9
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 8
+axes.linewidth: 0.7
+axes.edgecolor: 333333
+axes.labelcolor: 30353A
+text.color: 30353A
+xtick.color: 333333
+ytick.color: 333333
+xtick.direction: in
+ytick.direction: in
+xtick.major.size: 3
+ytick.major.size: 3
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+axes.grid: False
+grid.color: DCE1E5
+grid.linewidth: 0.5
+grid.alpha: 0.65
+axes.axisbelow: True
+lines.linewidth: 1.2
+lines.markersize: 4
+axes.prop_cycle: cycler('color', ['2878B5', 'B76A32', '4C8052', '2A9DAD', '68747D', 'A65B69'])
+legend.frameon: False
+legend.handlelength: 2.0
+figure.dpi: 150
+savefig.dpi: 600
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+axes.unicode_minus: True
+
