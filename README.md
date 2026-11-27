@@ -6,6 +6,17 @@
 
 A reusable agent skill for publication-oriented engineering figures, with scientific plotting rules, physical-size layouts, geometry utilities and export checks.
 
+## Skill 的形成过程
+
+本项目源于工程科研绘图的实际需求：希望不同类型的插图在保持科学内容真实的基础上，具有一致的学术论文视觉风格。初始视觉参考来自一篇工程类博士论文，而非通用商业图表模板。
+
+1. **参考图分析**：提取论文插图的构图习惯、字体、线宽、配色、点形、统计表达、分面与工程示意关系，按图型整理为可复用设计规范。
+2. **Skill 构建**：将设计规则写入 `SKILL.md` 与专项参考文档，配套 Matplotlib 样式、物理尺寸布局、统计与几何工具、实际导出检查。
+3. **独立盲测**：使用 HY4 Flash 进行独立代码生成任务。模型接收规则、任务及必要接口，不提供原论文、原图或内置示例；评估端运行模型代码并查看实际成图。
+4. **风格对照与迭代**：将实际成图与参考图的视觉语言比较，针对构图、标注、留白、配色及科学表达的问题修订通用规则，再进行独立任务或自主修正验证。
+
+v0.1 和 v0.2 主要建立绘图规范及技术基础，v0.3 重点进行风格专项迭代。当前维护至第44轮。这里的效果图为独立生成的合成数据或概念示意，不是原论文图像的复制，也不代表真实科研成果。项目不承诺像素级复刻或任意任务首稿通过。
+
 ## 效果展示
 
 以下均为 v0.3 独立绘图任务中实际生成、通过阶段验收的最终成图。数据图使用明确的合成数据，工程图为概念示意；不代表实测或真实数值模拟结果。
@@ -34,13 +45,7 @@ A reusable agent skill for publication-oriented engineering figures, with scient
 
 ![时程及局部放大](examples/previews/time-series.png)
 
-### 05 技术路线
-
-阶段分区、紧凑节点与明确的研究依赖关系。
-
-![技术路线](examples/previews/research-workflow.png)
-
-### 06 工程机理
+### 05 工程机理
 
 以物理界面、尺寸、变量及公式表达冲刷监测机理。
 
@@ -97,7 +102,7 @@ python examples/gallery.py --out output --formats png,pdf,svg --dpi 300
 python examples/gallery.py --out output --only parameter_sensitivity --formats png,pdf,svg
 ```
 
-内置 gallery 含八个可运行的合成或概念示例。上面的六张效果图来自独立风格验收任务，并非 gallery 的逐张输出；其临时盲测脚本未保留，因此不声称能够通过 gallery 精确复现这些图片。
+内置 gallery 含八个可运行的合成或概念示例。上面的五张效果图来自独立风格验收任务，并非 gallery 的逐张输出；其临时盲测脚本未保留，因此不声称能够通过 gallery 精确复现这些图片。
 
 ### 直接调用绘图工具
 
@@ -148,7 +153,7 @@ engineering-thesis-figures/
 
 ## 适用边界
 
-v0.3 已完成六类核心图型的代表性独立任务及自主修正验收。验收不意味着所有输入均可首稿通过，也不保证像素级复刻。专业软件后处理规范已建立，但尚未通过真实工程文件的渲染复验。自动检查不能代替科学审查与最终视觉审查。
+v0.3 已完成五类核心图型的代表性风格验收。技术路线图正在重新进行专项视觉迭代，暂不展示其效果图。验收不意味着所有输入均可首稿通过，也不保证像素级复刻。专业软件后处理规范已建立，但尚未通过真实工程文件的渲染复验。自动检查不能代替科学审查与最终视觉审查。
 
 ## License
 
