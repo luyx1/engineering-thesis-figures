@@ -57,7 +57,7 @@ v0.1 和 v0.2 主要建立绘图规范及技术基础，v0.3 重点进行风格�
 
 主要迭代模型为 HY4 Flash 免费模型（`opencode-go/hy4-flash-free`），另使用 OpenCode 中的 `openai/gpt-6-luna` 进行同任务成图比较。
 
-比较以完整、科学内容一致的实际成图为依据：相同原始数据或研究关系、相同图型规则与绘图环境，分别完成绘图和必要的自主修正后，再观察论文风格、空间利用、线型配色、字体及标注层级。函数接口错误、执行失败及诊断预览不作为视觉质量对照图片。不同模型允许完成必要的修正；本节不作为首稿成功率、推理速度或模型总体能力的基准测试。
+比较以完整、科学内容一致的实际成图为依据：相同原始数据或研究关系、相同图型规则与绘图环境，分别完成绘图、必要的自主修正或明确披露的评估端修正后，再观察论文风格、空间利用、线型配色、字体及标注层级。函数接口错误、执行失败及诊断预览不作为视觉质量对照图片。不同模型允许完成必要的修正；本节不作为首稿成功率、推理速度或模型总体能力的基准测试。
 
 ### 时程及局部放大图
 
@@ -77,7 +77,33 @@ v0.1 和 v0.2 主要建立绘图规范及技术基础，v0.3 重点进行风格�
 
 原尺寸图片：[HY4](examples/model-comparison/hy4-time.png) · [Luna](examples/model-comparison/luna-time.png)。
 
-技术路线图仍在视觉修订阶段，尚未形成双方合格成图，暂不展示。上方效果图保持为通过代表性验收的实际成品。
+### 多因素参数敏感性图
+
+相同六个因素、四个角色及每组8次重复样本。实际均值曲线和样本标准差色带已逐面板核验。
+
+![HY4 与 Luna 参数敏感性图](examples/model-comparison/sensitivity-side-by-side.png)
+
+HY4 使用统一纵轴范围和更明确的分面下置层级；Luna 使用各分面独立纵轴范围，局部变化更显著。评估端修正 HY4 的重复面板索引，修正 Luna 的中文图例字体、底部空间并补充原导出检查。两者原始样本未变。[HY4 原图](examples/model-comparison/hy4-sensitivity.png) · [Luna 原图](examples/model-comparison/luna-sensitivity.png)。
+
+### 模型验证与配对误差图
+
+共同80个合成水深样本、相同预测数组和5%阈值。MAPE 为5.2%与2.3%；四区实际数量为均达标44、仅A达标4、仅B达标28、均未达标4。
+
+![HY4 与 Luna 模型验证图](examples/model-comparison/validation-side-by-side.png)
+
+HY4 保留下置短题与部分安全的轴内区域计数，Luna 采用上置短题且区域计数另列图外。HY4 原样导出；评估端修正 Luna 的中文字体、误差区填色、计数说明、底注位置及APE显示范围，避免裁切样本。未改变原始数据。[HY4 原图](examples/model-comparison/hy4-validation.png) · [Luna 原图](examples/model-comparison/luna-validation.png)。
+
+### 多方法、多工况对比图
+
+同一组五方法、三个方向、四个流速和每工况8次重复样本。两种图的五方法趋势、3×5方向汇总矩阵和四组96个配对差值均已核验一致。
+
+![HY4 与 Luna 多工况对比图](examples/model-comparison/comparison-side-by-side.png)
+
+HY4 保留轴内角度符号、下置短题和较大的热图；Luna 的右侧数值列独立、说明更精简。评估端修正 HY4 统计数字的坐标变换及速度单位，修正 Luna 的数组索引、矩阵行列、中文字体、图例文字、轴范围及面板间距。原始样本与配对误差未变。[HY4 原图](examples/model-comparison/hy4-comparison.png) · [Luna 原图](examples/model-comparison/luna-comparison.png)。
+
+### 对照范围与限制
+
+目前四类数据图完成双方实际成图对照。工程机理与技术路线图尚未形成双方通过科学关系及视觉审查的成品，不展示失败稿。此次包含评估端修正，不能作为完全自主生成的模型基准。上方五张 Skill 效果图保持原有代表性验收成品，不用比较稿替换。
 
 ## 功能
 
